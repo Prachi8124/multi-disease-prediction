@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/edit_profile.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+          menu.style.display = 'none';
+        }
+      }, { once: true });
+    }
+  </script>
+  
+</head>
+<body>
+<header>
+  <div class="nav-section">
+    <div class="nav-links">
+      <div class="header">
+    <a href="{{ url_for('index') }}" class="icon-btn">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    </div>
+</header>
+
+   <div class="profile-container">
+    <h2>Edit Profile</h2>
+    <form method="POST">
+
+        <!-- Basic Info -->
+        <div class="profile-card">
+            <h3>Basic Info</h3>
+            <div class="profile-field">
+                <i class="fas fa-user"></i>
+                <span>Name:</span>
+                <input type="text" name="name" value="{{ user.name }}">
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-envelope"></i>
+                <span>Email:</span>
+                <input type="email" name="email" value="{{ user.email }}">
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-phone"></i>
+                <span>Contact:</span>
+                <input type="text" name="contact" value="{{ user.contact }}">
+            </div>
+        </div>
+
+        <!-- Health Info -->
+        <div class="profile-card">
+            <h3>Health Info</h3>
+            <div class="profile-field">
+                <i class="fas fa-calendar"></i>
+                <span>Date of Birth:</span>
+                <input type="date" name="dob" value="{{ user.dob }}">
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-venus-mars"></i>
+                <span>Gender:</span>
+                <select name="gender">
+                    <option value="Male" {% if user.gender=='Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if user.gender=='Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if user.gender=='Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-ruler-vertical"></i>
+                <span>Height (cm):</span>
+                <input type="number" name="height" value="{{ user.height }}">
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-weight-scale"></i>
+                <span>Weight (kg):</span>
+                <input type="number" name="weight" value="{{ user.weight }}">
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-tint"></i>
+                <span>Blood Group:</span>
+                <input type="text" name="blood_group" value="{{ user.blood_group }}">
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-notes-medical"></i>
+                <span>Known Conditions:</span>
+                <textarea name="known_conditions">{{ user.known_conditions }}</textarea>
+            </div>
+            <div class="profile-field">
+                <i class="fas fa-allergies"></i>
+                <span>Allergies:</span>
+                <textarea name="allergies">{{ user.allergies }}</textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="save-btn">Save Changes</button>
+    </form>
+</div>
+</body>
+</html>

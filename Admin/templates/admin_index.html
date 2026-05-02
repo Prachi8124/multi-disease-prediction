@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Multi Disease Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('admin_bp.static', filename='css/admin_index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_theme.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+    <nav>
+        <a href="{{ url_for('admin_bp.admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_bp.admin_users') }}">Users</a>
+        <a href="{{ url_for('admin_bp.admin_predictions') }}">Predictions</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="main-container">
+    <div class="card">
+        <h2>Welcome, Admin!</h2>
+        <p>Use the navigation above to manage users and view predictions.</p>
+    </div>
+</div>
+
+</body>
+</html>

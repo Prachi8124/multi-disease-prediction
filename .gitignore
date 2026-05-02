@@ -1,0 +1,50 @@
+# 🔹 Virtual Environment
+venv/
+env/
+
+# 🔹 Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 🔹 Environment variables
+.env
+
+# 🔹 Dataset folders (heavy)
+datasets/
+dataset_images/
+
+# 🔹 Uploads (user files)
+uploads/
+static/uploads/
+
+# 🔹 ML Models (heavy files)
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pt
+*.faiss
+
+# 🔹 Logs
+*.log
+
+# 🔹 Database
+instance/
+*.db
+*.sqlite3
+
+# 🔹 OS files
+.DS_Store
+Thumbs.db
+
+# 🔹 VS Code settings
+.vscode/
+
+# 🔹 Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# 🔹 Temporary files
+*.tmp
+*.temp

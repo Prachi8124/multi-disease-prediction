@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Register | Multi Disease Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('admin_bp.static', filename='css/admin_register.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_theme.css') }}">
+</head>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<body>
+
+  <div class="register-container">
+    <h2>Admin Registration</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p style="color: red;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('admin_bp.admin_register') }}" method="POST">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Admin Email Address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="login-link">
+      Already an admin? 
+      <a href="{{ url_for('admin_bp.admin_login') }}">Login here</a>
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f9fafc;
+}
+
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #056676;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #056676;
+    color: white;
+    width: 30%;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 16px;
+    background: #056676;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}

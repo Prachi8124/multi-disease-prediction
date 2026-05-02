@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <link rel="stylesheet" href="{{ url_for('admin_bp.static', filename='css/view_user.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_theme.css') }}">
+</head>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<body>
+    <div class="container">
+        <h2>User Details</h2>
+        <table>
+            <tr><th>ID</th><td>{{ user.id }}</td></tr>
+            <tr><th>Name</th><td>{{ user.name }}</td></tr>
+            <tr><th>Email</th><td>{{ user.email }}</td></tr>
+            <tr><th>Contact</th><td>{{ user.contact }}</td></tr>
+            <tr><th>DOB</th><td>{{ user.dob.strftime('%Y-%m-%d') if user.dob else 'N/A' }}</td></tr>
+            <tr><th>Gender</th><td>{{ user.gender }}</td></tr>
+            <tr><th>Height</th><td>{{ user.height }} cm</td></tr>
+            <tr><th>Weight</th><td>{{ user.weight }} kg</td></tr>
+            <tr><th>Blood Group</th><td>{{ user.blood_group }}</td></tr>
+            <tr><th>Known Conditions</th><td>{{ user.known_conditions or 'None' }}</td></tr>
+            <tr><th>Allergies</th><td>{{ user.allergies or 'None' }}</td></tr>
+            <tr><th>Notifications</th><td>{{ user.notifications }}</td></tr>
+            <tr><th>Joined</th><td>{{ user.joined_date.strftime('%Y-%m-%d %H:%M:%S') if user.joined_date else 'N/A' }}</td></tr>
+            <tr><th>Last Active</th><td>{{ user.last_active.strftime('%Y-%m-%d %H:%M:%S') if user.last_active else 'N/A' }}</td></tr>
+        </table>
+
+        <a href="{{ url_for('admin_bp.admin_users') }}" class="btn-back">← Back</a>
+    </div>
+</body>
+</html>

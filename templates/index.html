@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/flogo1.png') }}" alt="Logo"></a>
+    <span class="app-name">HealthPlus</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-links">
+      {% if current_user and current_user.is_authenticated %}
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+      {% else %}
+        <a href="{{ url_for('register') }}">Sign Up</a>
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+
+    {% if current_user and current_user.is_authenticated %}
+    <div class="profile-dropdown">
+      <img src="{{ url_for('static', filename='images/profile1.png') }}" class="profile-icon" onclick="toggleDropdown()" />
+      <div id="dropdownMenu" class="dropdown-menu">
+        <div class="dropdown-header">
+          <img src="{{ url_for('static', filename='images/profile1.png') }}" alt="User" class="dropdown-avatar">
+          <p><strong>{{ current_user.name if current_user and current_user.name else "Guest" }}</strong></p>
+          <p class="email">{{ current_user.email if current_user and current_user.email else "No Email" }}</p>
+        </div>
+        <hr>
+        <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+        <a href="{{ url_for('history') }}">My Prediction History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main>
+<section class="hero-container" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('/static/images/bg1.png') center top / cover no-repeat;">
+    <div class="hero-text">
+      <h1>Welcome to Smart Disease Prediction System</h1>
+      <p>
+        This tool analyzes your health information to provide a quick and reliable prediction based on information you entered. It's designed to be user-friendly, efficient, and informative—empowering you to make better health decisions with Health+.
+      </p>
+    </div>
+  </section>
+
+  <section class="predict-box">
+    <h3>Enter Your Symptoms</h3>
+    <form method="POST" action="/index">
+      <textarea name="symptoms" rows="5" placeholder="e.g. fever, cough, headache...">{{ symptoms }}</textarea>
+      <br>
+      <button type="submit">Predict Disease</button>
+    </form>
+    {% if result %}
+      <div class="result">{{ result|safe }}</div>
+    {% endif %}
+  </section>
+
+<section class="disease-section">
+  <h2>Multi-Disease Prediction</h2>
+  <div class="disease-container">
+    <div class="disease-card">
+      <a href="{{ url_for('diabetes') }}">
+        <i class="fas fa-syringe"></i>
+        <span>Diabetes Prediction</span>
+      </a>
+    </div>
+    <div class="disease-card">
+      <a href="{{ url_for('heart') }}">
+        <i class="fas fa-heartbeat"></i>
+        <span>Heart Disease Prediction</span>
+      </a>
+    </div>
+    <div class="disease-card">
+      <a href="{{ url_for('liver') }}">
+        <i class="fas fa-vials"></i>
+        <span>Liver Disease Prediction</span>
+      </a>
+    </div>
+    <div class="disease-card">
+      <a href="{{ url_for('breastcancer') }}">
+        <span>Breast Cancer Prediction</span>
+      </a>
+    </div>
+    <div class="disease-card">
+      <a href="{{ url_for('lungcancer') }}">
+        <i class="fas fa-lungs"></i>
+        <span>Lung Cancer Prediction</span>
+      </a>
+    </div>
+  </div>
+  <p class="coming-soon">New Disease Prediction Coming Soon!...</p>
+</section>
+</main>
+
+<!-- ✅ Chatbot Start -->
+<div class="chatbot-wrapper">
+  <div class="chatbot-icon" onclick="toggleChat()">💬</div>
+  <div id="loginWarning" class="warning-msg">Please login to use the chatbot.</div>  
+</div>
+
+<!-- Chatbot Popup -->
+<div class="chat-container" id="chatContainer">
+  <div class="chat-header">
+  <span>Health Assistant</span>
+  <span id="closeChat" class="close-btn">&times;</span>
+</div>
+  <div class="chat-box" id="chat">
+    <div class="message bot">👋 Hi! How can I help you today?</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="user_input" placeholder="Type your question..." autocomplete="off">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+
+<script>
+function toggleDropdown() {
+  const menu = document.getElementById("dropdownMenu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+window.addEventListener("click", function (e) {
+  const dropdown = document.getElementById("dropdownMenu");
+  const icon = document.querySelector(".profile-icon");
+  if (dropdown && icon && !dropdown.contains(e.target) && !icon.contains(e.target)) {
+    dropdown.style.display = "none";
+  }
+});
+function toggleDropdown() {
+  const menu = document.getElementById("dropdownMenu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+window.addEventListener("click", function (e) {
+  const dropdown = document.getElementById("dropdownMenu");
+  const icon = document.querySelector(".profile-icon");
+  if (dropdown && icon && !dropdown.contains(e.target) && !icon.contains(e.target)) {
+    dropdown.style.display = "none";
+  }
+});
+
+function toggleChat() {
+  fetch("/check_login_status")
+    .then(response => response.json())
+    .then(data => {
+      const warning = document.getElementById("loginWarning");
+
+      if (!data.logged_in) {
+        warning.textContent = "Please login to use the chatbot.";
+        warning.style.display = "inline";
+
+        setTimeout(() => {
+          warning.style.display = "none";
+        }, 3000);
+        return;
+      }
+
+      const chatBox = document.getElementById("chatContainer");
+      chatBox.style.display = (chatBox.style.display === "flex") ? "none" : "flex";
+    });
+}
+
+function sendMessage() {
+  const input = document.getElementById("user_input");
+  const message = input.value.trim();
+  if (message === "") return;
+
+  addMessage(message, "user");
+  input.value = "";
+
+  fetch('/chatbot', {
+    method: 'POST',
+    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    body: "msg=" + encodeURIComponent(message)
+  })
+  .then(response => {
+    if (response.status === 401) {
+      addMessage("⚠️ Please login to use the chatbot.", "bot");
+      return "";
+    }
+    return response.text();
+  })
+  .then(reply => {
+    if (!reply) return;
+    reply = reply.replace(/<[^>]*>/g, '');
+    addMessage(reply, "bot");
+  })
+  .catch(() => {
+    addMessage("Sorry, something went wrong.", "bot");
+  });
+}
+
+function addMessage(text, sender) {
+  const chat = document.getElementById("chat");
+  const msg = document.createElement("div");
+  msg.className = "message " + sender;
+  msg.textContent = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// Close button functionality
+document.getElementById("closeChat").addEventListener("click", function() {
+  document.getElementById("chatContainer").style.display = "none";
+});
+
+// Click outside to close chatbot
+document.addEventListener("click", function(e) {
+  const chatBox = document.getElementById("chatContainer");
+  const chatIcon = document.getElementById("chatbotIcon");
+
+  if (!chatBox.contains(e.target) && e.target !== chatIcon && chatBox.style.display === "flex") {
+    chatBox.style.display = "none";
+  }
+});
+
+
+
+</script>
+
+</body>
+</html>

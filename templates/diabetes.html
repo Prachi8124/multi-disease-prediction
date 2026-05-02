@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diabetes Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/diabetes.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+ 
+ <script>
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+          menu.style.display = 'none';
+        }
+      }, { once: true });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+    <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/flogo1.png') }}" alt="Logo"></a>
+      <span class="app-name">HealthPlus</span>
+    </div>
+    <div class="nav-section">
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      </div>
+      {% if current_user.is_authenticated %}
+      <div class="profile-dropdown">
+        <img src="{{ url_for('static', filename='images/profile1.png') }}" class="profile-icon" onclick="toggleDropdown()" />
+        <div id="dropdownMenu" class="dropdown-menu">
+          <div class="dropdown-header">
+            <img src="{{ url_for('static', filename='images/profile1.png') }}" alt="User" class="dropdown-avatar">
+            <p><strong>{{ current_user.name }}</strong></p>
+            <p class="email">{{ current_user.email }}</p>
+          </div>
+          <hr>
+          <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+          <a href="{{ url_for('history') }}">My Prediction History</a>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+<body>
+  <div class="container">
+  <div class="sidebar">
+  <h3>Multiple Disease</h3>
+  <ul class="li-links">
+    <li><a href="/diabetes" class="li-text"><button class="li-btn active"><i class="fas fa-heartbeat"></i> Diabetes Prediction</button></a></li>
+    <li><a href="/heart" class="li-text"><button class="li-btn"><i class="fas fa-heart"></i> Heart Disease Prediction</button></a></li>
+    <li><a href="/liver" class="li-text"><button class="li-btn"><i class="fas fa-vials"></i> Liver Disease Prediction</button></a></li>
+    <li><a href="/breastcancer" class="li-text"><button class="li-btn"><i class="fas fa-ribbon"></i> Breast Cancer Prediction </button></a></li>
+    <li><a href="/lungcancer" class="li-text"><button class="li-btn"><i class="fas fa-lungs"></i> Lung Cancer Prediction </button></a></li>
+  </ul>
+</div>
+
+    <div class="main">
+      <h1>Diabetes Prediction</h1>
+      <form method="POST" action="{{ url_for('diabetes') }}">
+        <div class="grid">
+          <div class="input-group">
+            <label for="Pregnancies">Number of Pregnancies</label>
+            <input type="number" name="Pregnancies" id="Pregnancies" required
+                  value="{{ request.form.get('Pregnancies', '') }}"
+                  placeholder="e.g. 2">
+          </div>
+          <div class="input-group">
+            <label for="Glucose">Glucose Level</label>
+            <input type="number" name="Glucose" id="Glucose" required 
+                  value="{{ request.form.get('Glucose', '') }}"
+                  placeholder="Glucose Level (mg/dL)">
+          </div>
+          <div class="input-group">
+            <label for="BloodPressure">Blood Pressure Level</label>
+            <input type="number" name="BloodPressure" id="BloodPressure" required
+                  value="{{ request.form.get('BloodPressure', '') }}"
+                  placeholder="Blood Pressure (mmHg)">
+          </div>
+          <div class="input-group">
+            <label for="SkinThickness">Skin Thickness Value</label>
+            <input type="number" name="SkinThickness" id="SkinThickness" required 
+                  value="{{ request.form.get('SkinThickness', '') }}"
+                  placeholder="Skin Thickness (mm)">
+          </div>
+          <div class="input-group">
+            <label for="Insulin">Insulin Level</label>
+            <input type="number" name="Insulin" id="Insulin" required
+                  value="{{ request.form.get('Insulin', '') }}"
+                  placeholder="Insulin Level (IU/mL)">
+          </div>
+          <div class="input-group">
+            <label for="BMI">BMI Value</label>
+            <input type="number" name="BMI" id="BMI" step="0.1" required
+                  value="{{ request.form.get('BMI', '') }}"
+                  placeholder="e.g. 24.5">
+          </div>
+          <div class="input-group">
+            <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function</label>
+            <input type="number" name="DiabetesPedigreeFunction" id="DiabetesPedigreeFunction" step="0.01" required
+                  value="{{ request.form.get('DiabetesPedigreeFunction', '') }}"
+                  placeholder="e.g. 0.45">
+          </div>
+          <div class="input-group">
+            <label for="Age">Age of the Patient</label>
+            <input type="number" name="Age" id="Age" required
+                 value="{{ request.form.get('Age', '') }}"
+                 placeholder="Age in years">
+          </div>
+        </div>
+        <button type="submit">Diabetes Test Result</button>
+      </form>
+
+{% if prediction %}
+<div class="prediction-box {{ status }}">
+  {{ prediction }}
+</div>
+{% endif %}
+
+        </div>
+
+    </div>
+  </div>
+</body>
+</html>

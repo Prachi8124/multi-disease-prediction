@@ -1,0 +1,480 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 30px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+}
+
+.app-name {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #1C1C1C, #53757d, #101010);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Navigation */
+.nav-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #2d526f;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px dotted #333;
+  object-fit: cover;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background-color: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  min-width: 240px;
+  z-index: 999;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dropdown-header {
+  text-align: center;
+  padding: 15px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.dropdown-header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 5px;
+}
+
+.dropdown-header p {
+  margin: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 14px;
+}
+
+.dropdown-header .email {
+  font-weight: 400;
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f4f4f4;
+}
+
+.dropdown-menu hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+/* Hero Section */
+.hero-container {
+  margin: 40px auto;
+  width: 90%;
+  max-width: 1000px;
+  height: 400px;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  width: 90%;
+  max-width: 1000px;
+  padding: 0 20px;
+}
+
+.hero-text h1 {
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: 20px;
+  margin: 0;
+  display: inline;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (max-width: 768px) {
+  .hero-text h1,
+  .hero-text p {
+    white-space: normal;
+  }
+}
+
+/* Prediction Form */
+.predict-box {
+  background: #fff;
+  margin: 3rem auto;
+  padding: 2rem;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.predict-box h3 {
+  margin-bottom: 10px;
+  color: #2d526f;
+  font-weight: 700;
+}
+
+.predict-box textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+}
+
+.predict-box button[type="submit"] {
+  background: #2d526f;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s;
+}
+
+.predict-box button[type="submit"]:hover {
+  background: #215881;
+}
+
+.result {
+  margin-top: 10px;
+  color: #2d526f;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.disease-section {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.disease-section h2 {
+    font-size: 26px;
+    color: #2d526f;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.disease-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: nowrap;        /* Ek hi row me */
+    overflow: visible;        /* Hover pe cut na ho */
+}
+
+.disease-card {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #ddd;   /* Fixed border width */
+    border-radius: 12px;
+    background: white;
+    transition: transform 0.2s ease, 
+                box-shadow 0.2s ease, 
+                border-color 0.2s ease;
+    box-sizing: border-box;   /* Size stable */
+}
+
+.disease-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #2e8b57;    /* Sirf color change */
+}
+
+.disease-card i {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #000;
+}
+
+.disease-card span {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    color: #000;
+}
+
+.disease-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.coming-soon{
+  color: #000000;           /* pure black */
+  font-weight: 700;         /* bold */
+  font-family: 'Poppins', sans-serif; /* match your site font */
+  font-size: 10px;         /* adjust size as needed */
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+/* optional: slightly larger on bigger screens */
+@media (min-width: 992px){
+  .coming-soon{
+    font-size: 10px;
+  }
+}
+
+/* Floating Chat Icon */
+.chatbot-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: teal;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+/* Chat Container (Popup) */
+.chat-container {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    background: #fff;
+    border-radius: 12px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.warning-text {
+    color: #ff3b3b;
+    font-size: 13px;
+    margin-left: 5px;
+    display: none;
+    font-weight: 500;
+}
+
+.chatbot-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: teal;
+  color: white;
+  padding: 8px 12px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  font-weight: 600;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  color: #ff3b3b;
+}
+
+
+    .chat-box {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chatbot-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.warning-msg {
+  position: fixed;
+  right: 30px;
+  bottom: 90px; /* chatbot ke icon ke upar dikhega */
+  background-color: #ff3b3b;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  animation: slideFade 3s forwards;
+}
+
+/* animation to show & fade */
+@keyframes slideFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: teal;
+      color: white;
+      border: none;
+      padding: 0 20px;
+      cursor: pointer;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+
+   .message.user {
+  background: #c8dcd3;
+  align-self: flex-end;
+  margin-left: auto;
+  font-size: 12px;   /* aur chhota */
+  line-height: 1.4;
+}
+
+.message.bot {
+  background: #eee;
+  margin-right: auto;
+  align-self: flex-start;
+  font-size: 12px;   /* aur chhota */
+  line-height: 1.4;
+}

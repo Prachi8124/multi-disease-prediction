@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Multi Disease Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+  <link href="register.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="register-container">
+    <h2>Create Account</h2>
+
+     {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+    
+    <form action="/register" method="POST">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Register</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </div>
+
+</body>
+</html>

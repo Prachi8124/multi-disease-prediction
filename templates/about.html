@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - Health Plus</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+          menu.style.display = 'none';
+        }
+      }, { once: true });
+    }
+  </script>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/flogo1.png') }}" alt="Logo"></a>
+    <span class="app-name">HealthPlus</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="profile-dropdown">
+      <img src="{{ url_for('static', filename='images/profile1.png') }}" class="profile-icon" onclick="toggleDropdown()" />
+      <div id="dropdownMenu" class="dropdown-menu">
+        <div class="dropdown-header">
+          <img src="{{ url_for('static', filename='images/profile1.png') }}" alt="User" class="dropdown-avatar">
+          <p><strong>{{ current_user.name }}</strong></p>
+          <p class="email">{{ current_user.email }}</p>
+        </div>
+        <hr>
+        <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+        <a href="{{ url_for('history') }}">My Prediction History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main class="content">
+  <section class="about-section">
+    <h1 class="main-title">About Health Plus</h1>
+    <div class="underline"></div>
+
+    <p>
+      <strong>Health Plus</strong> is a cutting-edge multi-disease prediction system designed to revolutionize healthcare.
+      Our mission is to empower individuals and healthcare professionals with advanced tools for early disease detection
+      and personalized health management.
+    </p>
+
+    <h2>Our Mission</h2>
+    <p>
+      Our mission is to leverage the power of AI and ML to predict the likelihood of various diseases based on individual
+      health data. We aim to enable timely interventions, improve patient outcomes, and reduce healthcare costs.
+    </p>
+
+    <h2>Development and Methodology</h2>
+    <p>
+      Health Plus uses machine learning algorithms trained on diverse datasets to predict diseases. Our models undergo
+      extensive testing and validation to ensure reliability and clinical relevance.
+    </p>
+  </section>
+</main>
+</body>
+</html>

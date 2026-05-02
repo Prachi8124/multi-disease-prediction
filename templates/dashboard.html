@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthPlus Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+          menu.style.display = 'none';
+        }
+      }, { once: true });
+    }
+  </script>
+  <style>
+    .charts-wrapper {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/flogo1.png') }}" alt="Logo"></a>
+    <span class="app-name">HealthPlus</span>
+  </div>
+  <div class="nav-section">
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}">About Us</a>
+    </div>
+    {% if current_user.is_authenticated %}
+    <div class="profile-dropdown">
+      <img src="{{ url_for('static', filename='images/profile1.png') }}" class="profile-icon" onclick="toggleDropdown()" />
+      <div id="dropdownMenu" class="dropdown-menu">
+        <div class="dropdown-header">
+          <img src="{{ url_for('static', filename='images/profile1.png') }}" alt="User" class="dropdown-avatar">
+          <p><strong>{{ current_user.name }}</strong></p>
+          <p class="email">{{ current_user.email }}</p>
+        </div>
+        <hr>
+        <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+        <a href="{{ url_for('history') }}">My Prediction History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<div class="dashboard-container">
+  <section class="welcome-section">
+    <h2>Welcome back, {{ current_user.name }}!</h2>
+    <div class="underline"></div>
+    <p>Here's your health prediction summary</p>
+  </section>
+
+  <section class="grid-stats-cards">
+    <div class="stat-card">
+      <h4>Total Predictions</h4>
+      <p>{{ total_predictions }}</p>
+    </div>
+    <div class="stat-card">
+      <h4>Top Disease</h4>
+      <p>{{ top_disease or 'N/A' }}</p>
+    </div>
+    <div class="stat-card">
+      <h4>Today's Predictions</h4>
+      <p>{{ today_predictions }}</p>
+    </div>
+  </section>
+
+  <section class="risk-layout">
+    <div class="disease-risk-bars">
+      <h3>Disease-wise Risk</h3>
+      {% if disease_risk_data %}
+        {% for item in disease_risk_data %}
+          {% set percentage = (item.count / total_predictions * 100) | round(2) %}
+          <div class="risk-bar-wrapper">
+            <strong>{{ item.disease }} ({{ item.count }})</strong>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: {{ percentage }}%;">
+                {{ percentage }}%
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No disease-specific prediction data available.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="charts-wrapper">
+    <section class="charts-section">
+      <div class="chart-box">
+        <h3>Disease Distribution</h3>
+        <canvas id="diseasePieChart" width="250" height="250"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Monthly Prediction Trends</h3>
+        <canvas id="monthlyBarChart" width="250" height="250"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Risk Level Summary</h3>
+        <canvas id="riskBarChart" width="250" height="250"></canvas>
+      </div>
+    </section>
+
+<section class="recommendation-section mt-6">
+  <h3 class="text-xl font-bold text-gray-800 mb-4">Smart Health Recommendations</h3>
+
+  {% if today_recommendations %}
+    <div class="flex flex-col gap-4">
+      {% for disease, rec in today_recommendations.items() %}
+        <div class="bg-white shadow-md rounded-xl p-4">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">🩺 {{ disease }} ({{ rec['risk_level'] }})</h3>
+          
+          <!-- Horizontal flex container -->
+          <div class="flex flex-row gap-4">
+            <!-- Health Advice -->
+            <div class="flex-1 bg-green-100 p-4 rounded-lg">
+              <h4 class="font-semibold text-green-700 mb-2">Health Advice</h4>
+              <p class="text-gray-800">{{ rec['health'] }}</p>
+            </div>
+            
+            <!-- Lifestyle Tips -->
+            <div class="flex-1 bg-blue-100 p-4 rounded-lg">
+              <h4 class="font-semibold text-blue-700 mb-2">Lifestyle Tips</h4>
+              <p class="text-gray-800">{{ rec['lifestyle'] }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-600 text-center mt-4">No recommendations available for today.</p>
+  {% endif %}
+</section>
+
+
+   <section class="history-section">
+  <h3>Prediction History</h3>
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>Disease</th>
+        <th>Risk Level</th>
+        <th>Date</th>
+        <th>Report</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for prediction in predictions %}
+      <tr>
+        <td>{{ prediction.disease }}</td>
+        <td>{{ prediction.risk_level }}</td>
+        <td>{{ prediction.timestamp.strftime('%Y-%m-%d') }}</td>
+        <td>
+          <a href="{{ url_for('download_report', prediction_id=prediction.id) }}" class="report-button">
+            Download PDF
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Full Report Button -->
+  {% if predictions %}
+  <div class="full-report-btn" style="margin-top: 20px;">
+    <a href="{{ url_for('download_full_report') }}" class="report-button">
+      Download Full Report (All Predictions)
+    </a>
+  </div>
+  {% endif %}
+</section>
+
+
+    <section class="feedback-section">
+      <h3>Feedback</h3>
+      <form action="{{ url_for('submit_feedback') }}" method="post" class="feedback-form">
+        <textarea name="feedback" placeholder="Share your feedback..." required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </div>
+
+<script>
+  Chart.defaults.font.family = "'Poppins', sans-serif";
+  Chart.defaults.font.size = 14;
+  Chart.defaults.color = '#1e293b';
+  Chart.defaults.devicePixelRatio = 2;
+
+  function fixCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    return ctx;
+  }
+
+  const pieCanvas = document.getElementById('diseasePieChart');
+  const pieCtx = fixCanvas(pieCanvas);
+  new Chart(pieCtx, {
+    type: 'pie',
+    data: {
+      labels: {{ disease_labels | tojson }},
+      datasets: [{
+        data: {{ disease_counts | tojson }},
+        backgroundColor: ['#006064', '#1e3d59', '#9E9D24', '#880E4F', '#1B5E20']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { boxWidth: 15 }
+        },
+        title: { display: false }
+      }
+    }
+  });
+
+  const barCanvas = document.getElementById('monthlyBarChart');
+  const barCtx = fixCanvas(barCanvas);
+  new Chart(barCtx, {
+    type: 'bar',
+    data: {
+      labels: {{ monthly_labels | tojson }},
+      datasets: [{
+        label: 'Predictions',
+        data: {{ monthly_counts | tojson }},
+        backgroundColor: '#005f73'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1,
+            callback: function(value) {
+              return Number.isInteger(value) ? value : '';
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false }
+      }
+    }
+  });
+
+  const riskCanvas = document.getElementById('riskBarChart');
+  const riskCtx = fixCanvas(riskCanvas);
+  new Chart(riskCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Low', 'Moderate', 'High'],
+      datasets: [{
+        label: 'Risk Levels',
+        data: {{ risk_counts | tojson }},
+        backgroundColor: ['#2e7d32', '#f9a825', '#c62828']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1,
+            callback: function(value) {
+              return Number.isInteger(value) ? value : '';
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { boxWidth: 15 }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

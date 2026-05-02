@@ -1,0 +1,302 @@
+/* Body & Container */
+body {
+  font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    margin: 0%;
+}
+
+/* Header */
+header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.app-name {
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #1C1C1C, #53757d, #101010);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navigation */
+.nav-section {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #2d526f;
+}
+
+/* Dropdown */
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px dotted #333;
+  object-fit: cover;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  min-width: 240px;
+  border-radius: 10px;
+  z-index: 999;
+}
+
+.dropdown-header {
+  text-align: center;
+  padding: 15px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.dropdown-header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.dropdown-header p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.email {
+  font-size: 12px;
+  color: #666;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f4f4f4;
+}
+
+.profile-container {
+    max-width: 900px;
+    background-color: #ffffff;
+    padding: 30px;
+    margin: 40px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.profile-container h2 {
+    text-align: center;
+    color: #00796b;
+    margin-bottom: 30px;
+}
+
+/* Cards */
+.profile-card {
+    background-color: #fafafa;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 5px solid #00796b;
+    border-right: 5px solid #00796b;
+    border-top: 5px solid #00796b;
+    border-bottom: 5px solid #00796b;
+}
+
+.profile-card h3 {
+    color: #004d40;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* Fields */
+.profile-field {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.profile-field i {
+    margin-right: 12px;
+    color: #00796b;
+    width: 25px;
+    text-align: center;
+}
+
+.profile-field span {
+    width: 160px;
+    font-weight: 600;
+}
+
+.profile-field input,
+.profile-field select,
+.profile-field textarea {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.profile-field textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* Buttons */
+.save-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: #00796b;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.save-btn:hover {
+    background-color: #004d40;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .profile-field {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .profile-field span {
+        margin-bottom: 5px;
+    }
+}
+
+/* Change Button for Password */
+.change-btn {
+    margin-left: 10px;
+    padding: 6px 12px;
+    border: none;
+    background-color: #00796b;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.change-btn:hover {
+    background-color: #004d40;
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+  margin-left: 10px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 26px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #00796b;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Optional: make it responsive */
+.toggle-field span {
+    width: 140px;
+}
+
+/* Top Row Flex */
+.top-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.half-width {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Adjust save button spacing */
+.save-btn {
+    margin-top: 20px;
+}
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictions</title>
+    <link rel="stylesheet" href="{{ url_for('admin_bp.static', filename='css/admin_prediction.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_theme.css') }}">
+</head>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+<body>
+
+<div class="main-wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Admin Panel</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="{{ url_for('admin_bp.dashboard') }}" class="sidebar-btn {% if active_page=='users' %}active{% endif %}">📊 Dashboard</a></li>
+            <li><a href="{{ url_for('admin_bp.admin_users') }}" class="sidebar-btn {% if active_page=='predictions' %}active{% endif %}">👥 Manage Users</a></li>
+            <li><a href="#" class="sidebar-btn">⚙ Settings</a></li>
+            <li><a href="{{ url_for('logout') }}" class="sidebar-btn">🚪 Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <header>
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h1>Predictions</h1>
+            <a href="{{ url_for('admin_bp.export_predictions') }}" class="export-btn">⬇ Export CSV</a>
+        </header>
+
+        <!-- Table -->
+        <div class="table-section">
+            <h2>Prediction History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Disease</th>
+                        <th>Risk Level</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prediction, user in predictions %}
+                    <tr {% if prediction.risk_level and prediction.risk_level.lower() == "high" %} class="table-danger" {% endif %}>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ prediction.disease }}</td>
+                        <td>
+                            <span class="risk-badge {{ prediction.risk_level|lower }}">
+                                {{ prediction.risk_level }}
+                            </span>
+                        </td>
+                        <td>{{ prediction.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align:center;">No Predictions Found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const menuBtn = document.querySelector(".menu-btn");
+    const sidebar = document.getElementById("sidebar");
+    const content = document.getElementById("main-content");
+
+    // By default collapsed when page loads
+    window.addEventListener("DOMContentLoaded", () => {
+        sidebar.classList.add("collapsed");
+        content.classList.add("full");
+    });
+
+    // Toggle on button click
+    menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("collapsed");
+        content.classList.toggle("full");
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+:root {
+  --bg-color: #f5f6fa;
+  --text-color: #2c3e50;
+  --sidebar-bg: #2c3e50;
+  --sidebar-text: #ecf0f1;
+  --card-bg: #ffffff;
+  --btn-bg: #3498db;
+  --btn-text: #fff;
+}
+
+/* 🌙 Dark Theme */
+body.dark-theme {
+  --bg-color: #1e1e1e;
+  --text-color: #ecf0f1;
+  --sidebar-bg: #111;
+  --sidebar-text: #bbb;
+  --card-bg: #2b2b2b;
+  --btn-bg: #2980b9;
+  --btn-text: #fff;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heart Disease Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/heart.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+          menu.style.display = 'none';
+        }
+      }, { once: true });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+    <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/flogo1.png') }}" alt="Logo"></a>
+      <span class="app-name">HealthPlus</span>
+    </div>
+    <div class="nav-section">
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      </div>
+      {% if current_user.is_authenticated %}
+      <div class="profile-dropdown">
+        <img src="{{ url_for('static', filename='images/profile1.png') }}" class="profile-icon" onclick="toggleDropdown()" />
+        <div id="dropdownMenu" class="dropdown-menu">
+          <div class="dropdown-header">
+            <img src="{{ url_for('static', filename='images/profile1.png') }}" alt="User" class="dropdown-avatar">
+            <p><strong>{{ current_user.name }}</strong></p>
+            <p class="email">{{ current_user.email }}</p>
+          </div>
+          <hr>
+          <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+          <a href="{{ url_for('history') }}">My Prediction History</a>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="sidebar">
+      <h3>Multiple Disease</h3>
+      <ul class="li-links">
+        <li><a href="/diabetes" class="li-text"><button class="li-btn"><i class="fas fa-heartbeat"></i> Diabetes Prediction</button></a></li>
+        <li><a href="/heart" class="li-text"><button class="li-btn active"><i class="fas fa-heart"></i> Heart Disease Prediction</button></a></li>
+        <li><a href="/liver" class="li-text"><button class="li-btn"><i class="fas fa-vials"></i> Liver Disease Prediction</button></a></li>
+        <li><a href="/breastcancer" class="li-text"><button class="li-btn"><i class="fas fa-ribbon"></i> Breast Cancer Prediction </button></a></li>
+        <li><a href="/lungcancer" class="li-text"><button class="li-btn"><i class="fas fa-lungs"></i> Lung Cancer Prediction </button></a></li>
+      </ul>
+    </div>
+
+    <div class="main">
+      <h1>Heart Disease Prediction</h1>
+      <form method="POST" action="{{ url_for('heart') }}">
+        <div class="grid">
+          <div class="input-group">
+            <label for="Age">Age</label>
+            <input type="number" name="Age" id="Age" required value="{{ request.form.get('Age', '') }}" placeholder="Age in years">
+          </div>
+
+          <div class="input-group">
+            <label for="RestingBP">Resting Blood Pressure</label>
+            <input type="number" name="RestingBP" id="RestingBP" required value="{{ request.form.get('RestingBP', '') }}" placeholder="e.g. 120">
+          </div>
+
+          <div class="input-group">
+            <label for="Cholesterol">Cholesterol</label>
+            <input type="number" name="Cholesterol" id="Cholesterol" required value="{{ request.form.get('Cholesterol', '') }}" placeholder="e.g. 200">
+          </div>
+
+          <div class="input-group">
+            <label for="FastingBS">Fasting Blood Sugar</label>
+            <input type="number" name="FastingBS" id="FastingBS" required value="{{ request.form.get('FastingBS', '') }}" placeholder="0 or 1">
+          </div>
+
+          <div class="input-group">
+            <label for="MaxHR">Max Heart Rate (MaxHR)</label>
+            <input type="number" name="MaxHR" id="MaxHR" required value="{{ request.form.get('MaxHR', '') }}" placeholder="e.g. 150">
+          </div>
+
+          <div class="input-group">
+            <label for="Oldpeak">Oldpeak (ST depression)</label>
+            <input type="number" step="0.1" name="Oldpeak" id="Oldpeak" required value="{{ request.form.get('Oldpeak', '') }}" placeholder="e.g. 1.5">
+          </div>
+
+          <div class="input-group">
+            <label for="Sex">Gender</label>
+            <select name="Sex" id="Sex" required>
+              <option value="">Select Gender</option>
+              <option value="M" {% if request.form.get('Sex') == 'M' %}selected{% endif %}>Male</option>
+              <option value="F" {% if request.form.get('Sex') == 'F' %}selected{% endif %}>Female</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="ChestPainType">Chest Pain Type</label>
+            <select name="ChestPainType" id="ChestPainType" required>
+              <option value="">Chest Pain Type</option>
+              <option value="ATA" {% if request.form.get('ChestPainType') == 'ATA' %}selected{% endif %}>ATA</option>
+              <option value="NAP" {% if request.form.get('ChestPainType') == 'NAP' %}selected{% endif %}>NAP</option>
+              <option value="ASY" {% if request.form.get('ChestPainType') == 'ASY' %}selected{% endif %}>ASY</option>
+              <option value="TA"  {% if request.form.get('ChestPainType') == 'TA' %}selected{% endif %}>TA</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="RestingECG">Resting ECG</label>
+            <select name="RestingECG" id="RestingECG" required>
+              <option value="">Resting ECG</option>
+              <option value="Normal" {% if request.form.get('RestingECG') == 'Normal' %}selected{% endif %}>Normal</option>
+              <option value="ST" {% if request.form.get('RestingECG') == 'ST' %}selected{% endif %}>ST</option>
+              <option value="LVH" {% if request.form.get('RestingECG') == 'LVH' %}selected{% endif %}>LVH</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="ExerciseAngina">Exercise Angina</label>
+            <select name="ExerciseAngina" id="ExerciseAngina" required>
+              <option value="">Exercise Angina</option>
+              <option value="Y" {% if request.form.get('ExerciseAngina') == 'Y' %}selected{% endif %}>Yes</option>
+              <option value="N" {% if request.form.get('ExerciseAngina') == 'N' %}selected{% endif %}>No</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="ST_Slope">ST Slope</label>
+            <select name="ST_Slope" id="ST_Slope" required>
+              <option value="">ST Slope</option>
+              <option value="Up" {% if request.form.get('ST_Slope') == 'Up' %}selected{% endif %}>Up</option>
+              <option value="Flat" {% if request.form.get('ST_Slope') == 'Flat' %}selected{% endif %}>Flat</option>
+              <option value="Down" {% if request.form.get('ST_Slope') == 'Down' %}selected{% endif %}>Down</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if prediction %}
+         <div class="result-box {% if prediction_value == 1 %}positive{% else %}negative{% endif %}">
+                {{ prediction }}
+            </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

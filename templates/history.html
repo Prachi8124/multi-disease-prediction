@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+          menu.style.display = 'none';
+        }
+      }, { once: true });
+    }
+  </script>
+</head>
+<body>
+  <header>
+  <div class="logo">
+    <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/flogo1.png') }}" alt="Logo"></a>
+    <span class="app-name">HealthPlus</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="profile-dropdown">
+      <img src="{{ url_for('static', filename='images/profile1.png') }}" class="profile-icon" onclick="toggleDropdown()" />
+      
+      <div id="dropdownMenu" class="dropdown-menu">
+        <div class="dropdown-header">
+          <img src="{{ url_for('static', filename='images/profile1.png') }}" alt="User" class="dropdown-avatar">
+          <p><strong>{{ current_user.name }}</strong></p>
+          <p class="email">{{ current_user.email }}</p>
+        </div>
+        <hr>
+        <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+  <div class="container">
+    <h1>📜 Prediction History</h1>
+
+    {% if predictions %}
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Disease</th>
+            <th>Input</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pred in predictions %}
+          <tr>
+            <td>{{ pred.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ pred.disease }}</td>
+            <td>{{ pred.input_data }}</td>
+            <td>{{ pred.prediction_result }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No predictions yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

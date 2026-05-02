@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('admin_bp.static', filename='css/admin_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_theme.css') }}">
+</head>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Admin Panel</h2>
+        </div>
+    <ul class="sidebar-menu">
+        <li><a href="{{ url_for('admin_bp.admin_users') }}" class="sidebar-btn">👥 Manage Users</a></li>
+        <li><a href="{{ url_for('admin_bp.predictions') }}" class="sidebar-btn">📋 Predictions</a></li>
+        <li><a href="{{ url_for('admin_bp.settings') }}" class="sidebar-btn">⚙ Settings</a></li>
+        <li><a href="logout" class="sidebar-btn">🚪 Logout</a></li>
+    </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <header>
+            <!-- Menu Button -->
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h1>Admin Dashboard</h1>
+        </header>
+
+        <!-- Cards -->
+        <div class="cards">
+            <div class="card blue">
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+            <div class="card green">
+                <h3>{{ total_predictions }}</h3>
+                <p>Total Predictions</p>
+            </div>
+            <div class="card yellow">
+                <h3>{{ total_diseases }}</h3>
+                <p>Diseases Predicted</p>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-section">
+            <h2>User List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" style="text-align:center;">No Users Found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("active");
+            document.getElementById("main-content").classList.toggle("shift");
+        }
+    </script>
+</body>
+</html>

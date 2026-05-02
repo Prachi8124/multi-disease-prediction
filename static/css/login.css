@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #d0f1e3, #a1a8ac);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+
+.login-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem; /* left/right same as top/bottom */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-sizing: border-box; /* ensure padding doesn't push size */
+}
+
+.login-container form input,
+.login-container button {
+  box-sizing: border-box;
+}
+
+.login-container h2 {
+  margin-bottom: 1rem;
+  color: #115e59;
+}
+
+.login-container form input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  justify-content: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95em;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  margin-right: 10px;
+  background: #0f766e;
+  color: white;
+  border: none;
+  justify-content: center;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background: #115e59;
+}
+
+.register-link {
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+.register-link a {
+  color: #115e59;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
